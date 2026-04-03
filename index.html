@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoX — Precision Stopwatch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="wrapper">
+    <div class="header">
+      <p class="header-tag">⬡ CODE CRAFT — TASK 02</p>
+      <h1>CHRONO<span style="color:var(--accent-blue)">X</span></h1>
+    </div>
+
+    <div class="card">
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">STANDBY</span>
+        </div>
+        <div class="lap-count" id="lapCountBar">LAPS: 00</div>
+      </div>
+
+      <!-- Ring + Time Display -->
+      <div class="time-display-wrap">
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <g id="ticks"></g>
+            <circle class="ring-bg" cx="130" cy="130" r="120"/>
+            <circle class="ring-progress" id="ringProgress" cx="130" cy="130" r="120"/>
+          </svg>
+          <div class="time-inner">
+            <div class="time-main" id="timeDisplay">00:00:00</div>
+            <div class="time-ms" id="msDisplay">.00</div>
+            <div class="time-label">HH · MM · SS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Strip -->
+      <div class="info-strip">
+        <div class="info-box">
+          <div class="info-label">Elapsed</div>
+          <div class="info-value" id="elapsedVal">00:00</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Best Lap</div>
+          <div class="info-value best" id="bestVal">--:--</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">Last Lap</div>
+          <div class="info-value last" id="lastVal">--:--</div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-grid">
+        <button class="btn btn-start" id="btnStart" onclick="startTimer()">
+          <span class="btn-icon">▶</span> START
+        </button>
+        <button class="btn btn-pause" id="btnPause" onclick="pauseTimer()">
+          <span class="btn-icon">⏸</span> PAUSE
+        </button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-lap" id="btnLap" onclick="recordLap()" disabled>
+          <span class="btn-icon">◉</span> LAP
+        </button>
+        <button class="btn btn-reset" id="btnReset" onclick="resetTimer()">
+          <span class="btn-icon">↺</span> RESET
+        </button>
+      </div>
+
+      <!-- Lap Section -->
+      <div class="lap-section">
+        <div class="lap-header">
+          <div class="lap-title">⬡ Lap History</div>
+          <button class="lap-clear" onclick="clearLaps()">CLEAR ALL</button>
+        </div>
+        <div class="lap-list" id="lapList"></div>
+      </div>
+    </div>
+
+    <!-- Keyboard Hints -->
+    <div class="kb-hints">
+      <div class="kb-hint"><span class="key">SPACE</span> Start / Pause</div>
+      <div class="kb-hint"><span class="key">L</span> Lap</div>
+      <div class="kb-hint"><span class="key">R</span> Reset</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
