@@ -125,38 +125,6 @@ npm install
 ### Step 3: Configure Environment Variables
 Create a `.env` file in the `backend` folder (copy from `.env.example`):
 
-```env
-# Server Configuration
-PORT=5000
-NODE_ENV=development
-
-# MongoDB Connection
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/stopwatch-pro?retryWrites=true&w=majority
-
-# JWT Secret (change in production!)
-JWT_SECRET=your-secret-key-change-this
-JWT_EXPIRE=7d
-
-# CORS Origin
-CORS_ORIGIN=http://localhost:3000
-```
-
-**Getting MongoDB Connection String:**
-
-#### Option A: MongoDB Atlas (Cloud)
-1. Go to [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
-2. Create a free account
-3. Create a cluster
-4. Get connection string: `mongodb+srv://username:password@cluster.mongodb.net/stopwatch-pro`
-5. Replace `username`, `password`, and `cluster` with your actual values
-
-#### Option B: Local MongoDB
-```bash
-# Install MongoDB Community Edition
-# Then use: mongodb://localhost:27017/stopwatch-pro
-```
-
----
 
 ## ⚙️ Configuration
 
